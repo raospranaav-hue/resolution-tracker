@@ -23,7 +23,30 @@ def days_done(checkins, resolution):
 # -------- Level 2 --------
 # (longest, current) streak of days in a row. A missed day breaks it.
 def daily_streaks(checkins, resolution, today):
-    return None
+    one_day = timedelta(days=1)
+    today = date.fromisoformat(str(today))      # text -> real date
+
+    days = set()
+    for day, name in checkins:
+        if name == resolution:
+            days.add(date.fromisoformat(day))   # text -> real date
+
+    streak = 0
+    longest = 0
+    for day in sorted(days):
+        if day - one_day in days:
+            streak += 1
+        else:
+            streak = 1
+        longest = max(longest, streak)
+
+    yesterday = today - one_day
+    if yesterday in days or today in days:
+        return (longest, streak)
+    return (longest, 0)
+        
+        
+
 
 
 # -------- Level 3 --------
